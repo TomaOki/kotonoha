@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+:root {
+  --cream: #FAF7F2;
+  --warm-white: #FDFBF8;
+  --beige-light: #F2EDE4;
+  --beige-mid: #E8DDD0;
+  --beige-dark: #C4A98A;
+  --stone: #9E8E7E;
+  --mist: #DDE8ED;
+  --mist-dark: #B8CDD6;
+  --sky-pale: #EEF4F8;
+  --sky-mid: #C8DCEA;
+  --text-main: #3D3330;
+  --text-mid: #7A6E68;
+  --text-light: #A89E98;
+  --accent: #8FADA0;
+  --accent-warm: #C4956A;
+  --bubble-ai: #F5F0EA;
+  --bubble-user: #E8F0EC;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; padding: 0; }
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  background: var(--cream);
+  color: var(--text-main);
+  -webkit-font-smoothing: antialiased;
+}
+
+@keyframes msgIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes typingBounce {
+  0%, 60%, 100% { transform: translateY(0); }
+  30%           { transform: translateY(-5px); }
+}
+@keyframes gentlePop {
+  0%   { transform: scale(0.7); opacity: 0; }
+  70%  { transform: scale(1.05); }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes stampIn {
+  0%   { transform: scale(0); }
+  70%  { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.msg-anim  { animation: msgIn 0.35s ease; }
+.fade-in   { animation: fadeSlideIn 0.5s ease both; }
+.pop-anim  { animation: gentlePop 0.6s ease; }
+.stamp-anim { animation: stampIn 0.4s ease; }
+
+.typing-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--stone);
+  animation: typingBounce 1.2s ease-in-out infinite;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
